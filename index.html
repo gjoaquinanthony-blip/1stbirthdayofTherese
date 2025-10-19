@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1st Birthday Attendance - Nov 08, 2025</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <h1>You're invited! 🎉</h1>
+        <p class="event">1st Birthday — Nov 08, 2025 | 1:00 PM - 3:00 PM</p>
+        <p class="location">M. Concepcion Avenue, corner R. Jabson Street, Pasig, Metro Manila</p>
+      </header>
+
+      <section class="form-area">
+        <h2>RSVP / Check-in</h2>
+        <form id="attendeeForm">
+          <label>
+            Name
+            <input type="text" id="name" required placeholder="Full name" />
+          </label>
+          <label>
+            Relation
+            <input type="text" id="relation" placeholder="e.g., Aunt, Friend, Mom" />
+          </label>
+          <label>
+            Note (optional)
+            <input type="text" id="note" placeholder="Short message" />
+          </label>
+          <button type="submit">Add Attendance</button>
+        </form>
+        <p class="hint">All entries are saved and previous entries are preserved.</p>
+      </section>
+
+      <section class="tracker">
+        <h2>Realtime Attendance</h2>
+        <div id="count">Total: 0</div>
+        <ul id="list" class="attendee-list"></ul>
+      </section>
+
+      <footer>
+        <small>Event page generated for: 1st Birthday — Nov 08, 2025</small>
+      </footer>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

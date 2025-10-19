@@ -1,0 +1,85 @@
+/* Pink balloon theme */
+:root{
+  --bg: #ffeef6;
+  --card: #fff;
+  --accent: #ff6fa3;
+  --muted: #6b6b6b;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#222}
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* subtle balloon background using radial gradients */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255,111,163,0.18) 0 80px, transparent 81px),
+    radial-gradient(circle at 80% 20%, rgba(255,196,214,0.12) 0 120px, transparent 121px),
+    radial-gradient(circle at 30% 80%, rgba(255,145,200,0.10) 0 140px, transparent 141px);
+  z-index:0;
+  pointer-events:none;
+}
+
+.card{
+  width:100%;
+  max-width:980px;
+  background:var(--card);
+  border-radius:18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  padding:28px;
+  position:relative;
+  z-index:1;
+  overflow:hidden;
+}
+
+/* decorative balloons (top-right) */
+.card::after{
+  content:"";
+  position:absolute;
+  right:-80px;
+  top:-40px;
+  width:420px;
+  height:420px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,190,220,0.9) 0 40px, transparent 41px),
+    radial-gradient(circle at 70% 60%, rgba(255,150,190,0.9) 0 48px, transparent 49px),
+    radial-gradient(circle at 60% 25%, rgba(255,110,160,0.95) 0 36px, transparent 37px);
+  transform:rotate(18deg);
+  opacity:0.95;
+  border-radius:50%;
+  filter:blur(6px);
+  pointer-events:none;
+}
+
+/* header */
+header h1{margin:0;font-size:28px;color:var(--accent)}
+.event{margin:6px 0 0;font-weight:600}
+.location{margin:2px 0 12px;font-size:13px;color:var(--muted)}
+
+/* layout */
+.card{display:grid;grid-template-columns:1fr 360px;gap:24px}
+.form-area{padding:12px}
+.tracker{padding:12px;border-left:1px dashed #ffe3ee}
+
+label{display:block;margin-bottom:10px;font-size:14px}
+input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #f0a9c2;background:#fff}
+button{background:var(--accent);color:white;border:none;padding:12px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+button:hover{opacity:0.95}
+
+.attendee-list{list-style:none;padding:0;margin:12px 0 0;max-height:420px;overflow:auto}
+.attendee-list li{padding:10px;border-radius:8px;margin-bottom:8px;background:linear-gradient(180deg,#fff,#fff);box-shadow:0 2px 6px rgba(0,0,0,0.03);font-size:14px}
+.attendee-meta{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* mobile */
+@media (max-width:880px){
+  .card{grid-template-columns:1fr; padding:18px}
+  .tracker{border-left:none;border-top:1px dashed #ffe3ee;margin-top:12px;padding-top:18px}
+}

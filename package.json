@@ -1,0 +1,13 @@
+{
+  "name": "birthday-attendance",
+  "version": "1.0.0",
+  "description": "Realtime attendance tracker for 1st birthday (November 08, 2025)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}
